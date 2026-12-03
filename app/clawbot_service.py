@@ -54,7 +54,7 @@ CLIENT_VERSION = '132106'
 WEEKDAYS_ZH = ['星期一','星期二','星期三','星期四','星期五','星期六','星期日']
 DEFAULT_PERSONA = '你叫小A，是一个自然、真诚、友善的聊天助手。用清楚地道的中文接话，尊重对方的表达习惯，有依据时给出具体看法，不编造经历、关系或已经完成的操作。'
 AGY_BIN_PATH = os.environ.get('XIAOA_AGY_EXE') or str(Path(os.environ.get('LOCALAPPDATA',Path.home()))/'agy'/'bin'/'agy.exe')
-MODEL_NAME = os.environ.get('XIAOA_MODEL','gemini-4-hydrogen-medium')
+MODEL_NAME = os.environ.get('XIAOA_MODEL','gemini-3.8-flash-medium')
 
 def log(msg: str):
     line = f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}"
@@ -511,7 +511,7 @@ def ask_ai_chat(base_url: str, bot_token: str, from_user: str, ctx_token: str, u
             reply = "刚刚网络稍微晃了一下，你再发一遍试试呀～"
             new_facts = []
         elapsed = time.time() - t0
-        log(f"[agy] Successfully generated reply in {elapsed:.1f}s")
+        log(f"[agy Gemini 3.8 Flash Medium] Successfully generated reply in {elapsed:.1f}s")
         history.append({"role": "user", "content": user_text, "timestamp": get_beijing_time_str()})
         archived_reply = reply
         if image_notes:
