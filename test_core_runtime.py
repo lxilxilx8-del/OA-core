@@ -137,13 +137,29 @@ class InboxTests(unittest.TestCase):
 class ModelTests(unittest.TestCase):
     def setUp(self):
         source=Path(__file__).parent/'app'/'clawbot_service.py'
-        node=next(n for n in ast.parse(source.read_text(encoding='utf-8')).body
-                  if isinstance(n,ast.FunctionDef) and n.name=='invoke_agy_llm')
+        body=ast.parse(source.read_text(encoding='utf-8')).body
+        node=next(n for n in body if isinstance(n,ast.FunctionDef) and n.name=='invoke_agy_llm')
+        model=next(n for n in body if isinstance(n,ast.Assign)
+                   and any(isinstance(t,ast.Name) and t.id=='MODEL_NAME' for t in n.targets))
+        self.model_code=compile(ast.Module(body=[model],type_ignores=[]),str(source),'exec')
         self.lock=threading.Lock()
         self.env=dict(os=os,time=time,re=re,subprocess=subprocess,AGY_CALL_LOCK=self.lock,
-                      AGY_BIN_PATH=str(source),BASE_DIR=str(source.parent),MODEL_NAME='gemini-3.8-flash-medium',ModelCallError=ModelCallError,log=Mock())
+                      AGY_BIN_PATH=str(source),BASE_DIR=str(source.parent),ModelCallError=ModelCallError,log=Mock())
+        with patch.dict(os.environ):
+            os.environ.pop('XIAOA_MODEL',None)
+            exec(self.model_code,self.env)
         exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),self.env)
         self.invoke=self.env['invoke_agy_llm']
+
+    def test_cli_receives_default_model_or_environment_override(self):
+        for override,expected in [(None,'gemini-4-hydrogen-medium'),('custom-model','custom-model')]:
+            with self.subTest(override=override), patch.dict(os.environ):
+                if override is None: os.environ.pop('XIAOA_MODEL',None)
+                else: os.environ['XIAOA_MODEL']=override
+                exec(self.model_code,self.env)
+                with patch.object(subprocess,'run',return_value=Mock(returncode=0,stdout=b'OK')) as run:
+                    self.assertEqual(self.invoke('hello'),'OK')
+                    self.assertEqual(run.call_args.args[0][1:3],['--model',expected])
 
     def test_error_output_never_becomes_reply_and_lock_is_released(self):
         for code,out in [(2,b'private diagnostics'),(0,b'  ')]:
