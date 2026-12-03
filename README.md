@@ -3,7 +3,7 @@
 [English manual](README.en.md) · [内核结构 / Architecture](ARCHITECTURE.md)
 
 > [!WARNING]
-> **当前 AGY 接入存在账号暂停或终止（封禁）风险。** Google 官方 FAQ 明确说明，消费计划不支持把 `agy` 包装进第三方应用，第三方访问可能导致账号暂停或终止。**个人自用、低频使用或不开源，都不能保证账号安全。** 本项目不承诺免封号、服务持续可用或无限额度。请在安装前阅读下方限制及 [Google 官方说明](https://antigravity.google/docs/faq)。
+> **当前 AGY 接入仅供实验，可能不符合 Google 的使用限制。** Google 的 [Antigravity FAQ](https://antigravity.google/docs/faq#can-i-use-third-party-software-such-as-claude-code-openclaw-or-opencode-with-my-antigravity-account) 允许通过受支持的接口调用未经修改的官方 CLI（包括无界面模式），但不允许把 Antigravity 当作外部应用的模型推理后端。违反限制可能导致 Antigravity 访问权限被暂停；Google 说明这不会影响 Google 账号的其他服务。
 
 一个可自行部署的个人微信 AI 助手项目：微信消息接入、本地聊天归档、可管理记忆、文件资料库和有限度的主动聊天。
 
@@ -11,7 +11,7 @@
 
 ## 当前接入方式的限制
 
-**目前的模型适配器通过 Antigravity CLI (`agy -p`) 工作。Google 官方 FAQ 明确说明，headless 模式面向直接脚本和 CI 工作流，消费计划不支持将 agy 包装进第三方应用。**
+**小 A 目前通过 Antigravity CLI (`agy -p`) 为微信聊天生成回复。** 这种用法涉及上述模型推理后端限制；支持无界面调用不代表 Google 已认可小 A 的接入方式。
 
 因此，本项目不是 Google 或微信官方产品，不代表获得服务授权；不能将它宣传为官方支持、永久免费、无限额度或稳定商用的订阅接口。当前 AGY 接入应作为实验性代码评估。决定运行前请自行核对账号适用的条款；源码许可不会改变第三方服务的使用条件。
 
