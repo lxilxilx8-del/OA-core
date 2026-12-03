@@ -3,7 +3,7 @@
 [中文说明](README.md) | English manual
 
 > [!WARNING]
-> **The current AGY integration carries a risk of account suspension or termination.** Google's FAQ states that wrapping `agy` in third-party applications is not supported under consumer plans, and third-party access can result in account suspension or termination. Personal use, low usage, or keeping the project private does not guarantee account safety. This project does not promise uninterrupted service, unlimited quota, or protection from account restrictions. Read the [official FAQ](https://antigravity.google/docs/faq) before installation.
+> **The current AGY integration is experimental and may fall outside Google's permitted uses.** Google's [Antigravity FAQ](https://antigravity.google/docs/faq#can-i-use-third-party-software-such-as-claude-code-openclaw-or-opencode-with-my-antigravity-account) allows headless calls to the unmodified official CLI through supported interfaces, but prohibits using Antigravity as a model inference backend for an external application. Google says violations may lead to suspension of Antigravity access without affecting the rest of your Google account. XiaoA calls `agy -p` to generate WeChat replies, so the backend restriction is relevant to this integration. Review the applicable terms before installing; this project does not guarantee continued access or quota.
 
 **Version 1.2.0 — experimental preview.** XiaoA Core is a self-hosted personal WeChat assistant for Windows. It connects messages to an external model through Antigravity CLI. It does not include or train a model and is not an official Google or WeChat product. A general-purpose API backend and a local model backend are not implemented yet.
 
